@@ -50,7 +50,7 @@ export default function Layout() {
   return (
     <div className="relative min-h-screen">
       <Aura />
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-white/60 bg-cream-50/60 px-4 py-5 backdrop-blur-2xl dark:border-slate-700/60 dark:bg-slate-900/50 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-white/60 bg-cream-50/70 px-4 py-5 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/60 lg:flex">
         <Brand name={dairyName} />
         <div className="mt-6 flex-1 overflow-y-auto">
           <NavItems />
@@ -78,7 +78,7 @@ export default function Layout() {
       )}
 
       <div className="lg:pl-60">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-white/60 bg-cream-50/55 px-4 backdrop-blur-2xl dark:border-slate-700/60 dark:bg-slate-900/50">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-white/60 bg-cream-50/70 px-4 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/60">
           <button
             onClick={() => setOpen(true)}
             className="rounded-lg p-1.5 text-slate-500 hover:bg-cream-100 dark:text-slate-300 dark:hover:bg-slate-700 lg:hidden"
