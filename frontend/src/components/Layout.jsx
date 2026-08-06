@@ -27,8 +27,8 @@ function NavItems({ onNavigate }) {
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
               isActive
-                ? "bg-brand-600 text-white shadow-md shadow-brand-900/10"
-                : "text-slate-600 hover:bg-white/70 hover:text-brand-700 hover:shadow-sm dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                ? "bg-brand-600 text-white shadow-md shadow-brand-600/25"
+                : "text-slate-600 hover:bg-cream-100 hover:text-brand-700 hover:shadow-sm dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             }`
           }
         >
@@ -50,12 +50,12 @@ export default function Layout() {
   return (
     <div className="relative min-h-screen">
       <Aura />
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-white/70 bg-white/80 px-4 py-5 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/80 lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-cream-200/80 bg-white/85 px-4 py-5 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/80 lg:flex">
         <Brand name={dairyName} />
         <div className="mt-6 flex-1 overflow-y-auto">
           <NavItems />
         </div>
-        <div className="mt-4 border-t border-white/70 pt-4 text-xs text-slate-400 dark:border-slate-700 dark:text-slate-500">
+        <div className="mt-4 border-t border-cream-200/80 pt-4 text-xs text-slate-400 dark:border-slate-700 dark:text-slate-500">
           DairyDesk v1.0 · Local data
         </div>
       </aside>
@@ -78,19 +78,19 @@ export default function Layout() {
       )}
 
       <div className="lg:pl-60">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-white/70 bg-white/80 px-4 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/80">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-cream-200/80 bg-white/85 px-4 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/80">
           <button
             onClick={() => setOpen(true)}
-            className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 lg:hidden"
+            className="rounded-lg p-1.5 text-slate-500 hover:bg-cream-100 dark:text-slate-300 dark:hover:bg-slate-700 lg:hidden"
             aria-label="Open menu"
           >
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
             </svg>
           </button>
-          <h2 className="text-sm font-semibold text-slate-700 dark:text-slate-200 lg:hidden">{dairyName}</h2>
+          <h2 className="text-sm font-semibold text-slate-800 dark:text-slate-200 lg:hidden">{dairyName}</h2>
           <div className="ml-auto hidden text-sm text-slate-500 dark:text-slate-400 sm:block">
-            <span className="badge bg-brand-100 text-brand-700 dark:bg-brand-900 dark:text-brand-200">
+            <span className="badge bg-brand-50 text-brand-700 ring-1 ring-brand-100 dark:bg-brand-900/40 dark:text-brand-200">
               Offline-ready local records
             </span>
           </div>
@@ -108,10 +108,10 @@ export default function Layout() {
 function Brand({ name }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-b from-brand-600 to-brand-700 shadow-lg shadow-brand-900/20 ring-1 ring-white/20">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-b from-[#1a1e26] to-[#0a0c10] shadow-lg shadow-black/30 ring-1 ring-cream-300/40">
         <CowLogo className="h-9 w-9" />
       </div>
-      <span className="text-lg font-bold tracking-tight text-slate-800 dark:text-white">{name}</span>
+      <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">{name}</span>
     </div>
   );
 }

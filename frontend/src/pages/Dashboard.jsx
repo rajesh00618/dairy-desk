@@ -26,8 +26,8 @@ export default function Dashboard() {
 
   return (
     <div>
-      <div className="mb-5 flex items-center justify-between">
-        <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">Dashboard</h1>
+      <div className="mb-5 flex items-end justify-between">
+        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Dashboard</h1>
         <span className="text-sm text-slate-500 dark:text-slate-400">
           {new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
         </span>

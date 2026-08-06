@@ -76,15 +76,15 @@ export default function Analytics() {
                 <AreaChart data={data.collection_trend}>
                   <defs>
                     <linearGradient id="trend" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#0ea5e9" stopOpacity={0.3} />
-                      <stop offset="95%" stopColor="#0ea5e9" stopOpacity={0} />
+                      <stop offset="5%" stopColor="#0b6bd6" stopOpacity={0.28} />
+                      <stop offset="95%" stopColor="#0b6bd6" stopOpacity={0} />
                     </linearGradient>
                   </defs>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e9dfc8" />
                   <XAxis dataKey="period" tick={{ fontSize: 10 }} />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip formatter={(v) => fmt(v)} />
-                  <Area type="monotone" dataKey="value" name="Collection value" stroke="#0284c7" fill="url(#trend)" strokeWidth={2} />
+                  <Area type="monotone" dataKey="value" name="Collection value" stroke="#0b6bd6" fill="url(#trend)" strokeWidth={2} />
                 </AreaChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -92,12 +92,12 @@ export default function Analytics() {
             <ChartCard title="Income vs Expenses">
               <ResponsiveContainer width="100%" height={240}>
                 <BarChart data={data.income_vs_expense}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e9dfc8" />
                   <XAxis dataKey="period" tick={{ fontSize: 10 }} />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip formatter={(v) => fmt(v)} />
                   <Legend />
-                  <Bar dataKey="income" name="Income" fill="#65ac52" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="income" name="Income" fill="#cbae7c" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="expenses" name="Expenses" fill="#f43f5e" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -106,14 +106,14 @@ export default function Analytics() {
             <ChartCard title="Profit Trend">
               <ResponsiveContainer width="100%" height={240}>
                 <LineChart data={data.profit_trend}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e9dfc8" />
                   <XAxis dataKey="period" tick={{ fontSize: 10 }} />
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip formatter={(v) => fmt(v)} />
                   <Legend />
-                  <Line type="monotone" dataKey="income" name="Income" stroke="#0ea5e9" strokeWidth={2} />
+                  <Line type="monotone" dataKey="income" name="Income" stroke="#0b6bd6" strokeWidth={2} />
                   <Line type="monotone" dataKey="expenses" name="Expenses" stroke="#f43f5e" strokeWidth={2} />
-                  <Line type="monotone" dataKey="profit" name="Profit" stroke="#65ac52" strokeWidth={2.5} strokeDasharray="5 4" />
+                  <Line type="monotone" dataKey="profit" name="Profit" stroke="#cbae7c" strokeWidth={2.5} strokeDasharray="5 4" />
                 </LineChart>
               </ResponsiveContainer>
             </ChartCard>

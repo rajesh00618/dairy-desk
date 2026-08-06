@@ -32,7 +32,7 @@ export default function FarmerDetail() {
 
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-slate-800 dark:text-slate-100">{ledger.farmer_name}</h1>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-slate-100">{ledger.farmer_name}</h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">Farmer ledger &amp; passbook</p>
         </div>
         <button

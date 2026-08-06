@@ -14,9 +14,9 @@ export default function QuickActions() {
         <Link
           key={a.label}
           to={a.to}
-          className="group card card-lift flex flex-col items-center gap-2 p-4 text-center hover:border-slate-200 dark:hover:border-slate-600"
+          className="group card card-lift flex flex-col items-center gap-2 p-4 text-center hover:border-cream-300 dark:hover:border-slate-600"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-50 text-brand-600 transition group-hover:bg-brand-600 group-hover:text-white dark:bg-brand-900/40 dark:text-brand-300 dark:group-hover:bg-brand-600 dark:group-hover:text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-full bg-cream-100 text-slate-900 transition group-hover:bg-brand-600 group-hover:text-white dark:bg-slate-700 dark:text-slate-100 dark:group-hover:bg-brand-600 dark:group-hover:text-white">
             <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
               <path strokeLinecap="round" strokeLinejoin="round" d={a.icon} />
             </svg>
