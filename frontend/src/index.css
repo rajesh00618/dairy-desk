@@ -95,6 +95,77 @@
   inset: 0;
   background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255, 255, 255, 0.65), transparent 70%);
 }
+
+/* ===== Floating 3D objects ===== */
+.shape {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.65;
+  will-change: transform;
+}
+.shape > * {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.shape > div {
+  animation-fill-mode: both;
+}
+.shape svg {
+  filter: drop-shadow(0 18px 22px rgba(12, 18, 28, 0.16));
+}
+.dark .shape {
+  opacity: 0.5;
+}
+
+.shape-drift-1 {
+  animation: shape-drift-1 16s ease-in-out infinite;
+}
+.shape-drift-2 {
+  animation: shape-drift-2 21s ease-in-out infinite;
+}
+.shape-drift-3 {
+  animation: shape-drift-3 27s ease-in-out infinite;
+}
+.shape-spin {
+  animation: shape-spin 24s linear infinite;
+}
+.shape-spin-slow {
+  animation: shape-spin 38s linear infinite reverse;
+}
+.shape-bob {
+  animation: shape-bob 9s ease-in-out infinite;
+}
+
+@keyframes shape-drift-1 {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  33% { transform: translate3d(22px, -28px, 0); }
+  66% { transform: translate3d(-16px, 14px, 0); }
+}
+@keyframes shape-drift-2 {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(-30px, -20px, 0); }
+}
+@keyframes shape-drift-3 {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(18px, 32px, 0); }
+}
+@keyframes shape-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes shape-bob {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-5deg); }
+  50% { transform: translate3d(0, -12px, 0) rotate(5deg); }
+}
+
+.orb {
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #4da3fb 60%, transparent 75%);
+  filter: blur(1px);
+  box-shadow: 0 0 22px 4px rgba(29, 134, 238, 0.35);
+}
 .dark .aura-orb-1 {
   background: radial-gradient(circle at 40% 40%, rgba(29, 130, 245, 0.16), transparent 70%);
 }
@@ -133,7 +204,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .aura-orb,
-  .page-enter {
+  .page-enter,
+  .shape,
+  .shape > * {
     animation: none !important;
   }
   .card-lift {
