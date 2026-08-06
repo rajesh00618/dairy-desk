@@ -87,7 +87,7 @@ export default function Dashboard() {
                       a.type === "collection"
                         ? "bg-brand-100 text-brand-700 dark:bg-brand-900 dark:text-brand-300"
                         : a.type === "payment"
-                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300"
+                        ? "bg-leaf-100 text-leaf-700 dark:bg-leaf-900 dark:text-leaf-300"
                         : "bg-amber-100 text-amber-700 dark:bg-amber-900 dark:text-amber-300"
                     }`}
                   >
@@ -96,7 +96,7 @@ export default function Dashboard() {
                   <span className="min-w-0 flex-1 truncate text-sm text-slate-700 dark:text-slate-200">
                     {a.description}
                   </span>
-                  <span className={`shrink-0 text-sm font-semibold ${a.type === "expense" ? "text-rose-500" : "text-emerald-600 dark:text-emerald-400"}`}>
+                  <span className={`shrink-0 text-sm font-semibold ${a.type === "expense" ? "text-rose-500" : "text-leaf-600 dark:text-leaf-400"}`}>
                     {a.type === "expense" ? "−" : "+"}{fmtMoney(a.amount, currency)}
                   </span>
                   <span className="hidden w-24 shrink-0 text-right text-xs text-slate-400 sm:block">{fmtDateTime(a.when)}</span>

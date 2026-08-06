@@ -166,7 +166,7 @@ export default function Collections() {
                     <td className="td text-right">{r.fat}</td>
                     <td className="td text-right">{r.snf}</td>
                     <td className="td text-right">{currency}{r.rate}</td>
-                    <td className="td text-right font-semibold text-emerald-600 dark:text-emerald-400">{fmtMoney(r.total_amount, currency)}</td>
+                    <td className="td text-right font-semibold text-leaf-600 dark:text-leaf-400">{fmtMoney(r.total_amount, currency)}</td>
                     <td className="td">
                       <div className="flex justify-end gap-1">
                         <button className="btn-secondary !px-2 !py-1 text-xs" onClick={() => setModal({ mode: "edit", collection: r })}>Edit</button>
@@ -181,7 +181,7 @@ export default function Collections() {
                   <td className="td" colSpan={4}>Total ({rows.length} entries)</td>
                   <td className="td text-right">{fmtLiters(totals.liters)}</td>
                   <td className="td" colSpan={3} />
-                  <td className="td text-right font-bold text-emerald-600 dark:text-emerald-400">{fmtMoney(totals.amount, currency)}</td>
+                  <td className="td text-right font-bold text-leaf-600 dark:text-leaf-400">{fmtMoney(totals.amount, currency)}</td>
                   <td className="td" />
                 </tr>
               </tfoot>
@@ -249,7 +249,7 @@ function CollectionModal({ collection, farmers, saving, onClose, onSave }) {
       footer={
         <>
           {preview && (
-            <div className="mr-auto self-center rounded-lg bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">
+            <div className="mr-auto self-center rounded-lg bg-leaf-50 px-3 py-1.5 text-sm font-semibold text-leaf-700 dark:bg-leaf-900/40 dark:text-leaf-300">
               Rate {currency}{preview.rate}/L · Total {currency}{preview.total}
             </div>
           )}

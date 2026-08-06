@@ -81,14 +81,14 @@ export default function FarmerDetail() {
                             {h.description.split(" · ")[0]}
                           </span>
                         ) : (
-                          <span className="badge bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300">Payment</span>
+                          <span className="badge bg-leaf-100 text-leaf-700 dark:bg-leaf-900 dark:text-leaf-300">Payment</span>
                         )}
                       </td>
                       <td className="td">
                         <span className="font-medium">{h.type === "collection" ? "Milk collection" : h.description}</span>
                       </td>
                       <td className="td text-xs text-slate-500 dark:text-slate-400">{h.detail}</td>
-                      <td className={`td text-right font-semibold ${h.type === "payment" ? "text-emerald-600 dark:text-emerald-400" : "text-slate-800 dark:text-slate-100"}`}>
+                      <td className={`td text-right font-semibold ${h.type === "payment" ? "text-leaf-600 dark:text-leaf-400" : "text-slate-800 dark:text-slate-100"}`}>
                         {h.type === "payment" ? "+" : ""}
                         {fmtMoney(h.amount, currency)}
                       </td>
@@ -107,7 +107,7 @@ export default function FarmerDetail() {
 function SummaryCard({ label, value, tone = "default" }) {
   const color =
     tone === "green"
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-leaf-600 dark:text-leaf-400"
       : tone === "rose"
       ? "text-rose-500 dark:text-rose-400"
       : "text-slate-800 dark:text-white";

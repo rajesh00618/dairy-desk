@@ -1,6 +1,8 @@
 import { NavLink, Outlet } from "react-router-dom";
 import { useState } from "react";
 import { useApp } from "../AppContext";
+import CowLogo from "./CowLogo";
+import Scene from "./Scene";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: "M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10" },
@@ -23,10 +25,10 @@ function NavItems({ onNavigate }) {
           end={n.to === "/"}
           onClick={onNavigate}
           className={({ isActive }) =>
-            `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+            `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
               isActive
-                ? "bg-brand-600 text-white shadow-sm"
-                : "text-slate-600 hover:bg-brand-50 hover:text-brand-700 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
+                ? "bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-md shadow-brand-200"
+                : "text-slate-600 hover:bg-white/70 hover:text-brand-700 hover:shadow-sm dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             }`
           }
         >
@@ -45,13 +47,14 @@ export default function Layout() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="min-h-screen">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-slate-200 bg-white px-4 py-5 dark:border-slate-700 dark:bg-slate-800 lg:flex">
+    <div className="relative min-h-screen">
+      <Scene />
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-white/70 bg-white/80 px-4 py-5 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/80 lg:flex">
         <Brand name={dairyName} />
         <div className="mt-6 flex-1 overflow-y-auto">
           <NavItems />
         </div>
-        <div className="mt-4 border-t border-slate-100 pt-4 text-xs text-slate-400 dark:border-slate-700 dark:text-slate-500">
+        <div className="mt-4 border-t border-white/70 pt-4 text-xs text-slate-400 dark:border-slate-700 dark:text-slate-500">
           DairyDesk v1.0 · Local data
         </div>
       </aside>
@@ -74,7 +77,7 @@ export default function Layout() {
       )}
 
       <div className="lg:pl-60">
-        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur dark:border-slate-700 dark:bg-slate-800/90">
+        <header className="sticky top-0 z-20 flex h-14 items-center gap-3 border-b border-white/70 bg-white/80 px-4 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/80">
           <button
             onClick={() => setOpen(true)}
             className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-700 lg:hidden"
@@ -102,12 +105,10 @@ export default function Layout() {
 function Brand({ name }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow">
-        <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v18m0-18a5 5 0 015 5c0 1.5-.7 2.8-1.8 3.6A5 5 0 017 8a5 5 0 015-5zm0 18c0-4 3-7 7-7" />
-        </svg>
+      <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-leaf-400 shadow-md shadow-sky-200">
+        <CowLogo className="h-9 w-9" />
       </div>
-      <span className="text-lg font-bold text-slate-800 dark:text-white">{name}</span>
+      <span className="text-lg font-extrabold tracking-tight text-slate-800 dark:text-white">{name}</span>
     </div>
   );
 }

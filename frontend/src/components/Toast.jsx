@@ -28,7 +28,7 @@ export function ToastProvider({ children }) {
             key={t.id}
             className={`pointer-events-auto rounded-lg px-4 py-3 text-sm font-medium text-white shadow-lg ${
               t.kind === "success"
-                ? "bg-emerald-600"
+                ? "bg-leaf-600"
                 : t.kind === "error"
                 ? "bg-rose-600"
                 : "bg-slate-700"

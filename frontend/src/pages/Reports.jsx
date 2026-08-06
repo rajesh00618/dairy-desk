@@ -245,9 +245,9 @@ function FarmerReportTable({ data, currency }) {
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
           { label: "Supplied", value: fmtLiters(s.total_liters) },
-          { label: "Earned", value: fmt(s.total_earnings), cls: "text-emerald-600 dark:text-emerald-400" },
+          { label: "Earned", value: fmt(s.total_earnings), cls: "text-leaf-600 dark:text-leaf-400" },
           { label: "Paid", value: fmt(s.total_paid) },
-          { label: "Pending", value: fmt(s.pending_balance), cls: s.pending_balance > 0 ? "text-rose-500" : "text-emerald-600 dark:text-emerald-400" },
+          { label: "Pending", value: fmt(s.pending_balance), cls: s.pending_balance > 0 ? "text-rose-500" : "text-leaf-600 dark:text-leaf-400" },
         ].map((c) => (
           <div key={c.label} className="rounded-lg bg-slate-50 p-3 dark:bg-slate-700/40">
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{c.label}</p>

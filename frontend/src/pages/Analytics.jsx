@@ -97,7 +97,7 @@ export default function Analytics() {
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip formatter={(v) => fmt(v)} />
                   <Legend />
-                  <Bar dataKey="income" name="Income" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="income" name="Income" fill="#4fb42e" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="expenses" name="Expenses" fill="#f43f5e" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -113,7 +113,7 @@ export default function Analytics() {
                   <Legend />
                   <Line type="monotone" dataKey="income" name="Income" stroke="#0ea5e9" strokeWidth={2} />
                   <Line type="monotone" dataKey="expenses" name="Expenses" stroke="#f43f5e" strokeWidth={2} />
-                  <Line type="monotone" dataKey="profit" name="Profit" stroke="#10b981" strokeWidth={2.5} strokeDasharray="5 4" />
+                  <Line type="monotone" dataKey="profit" name="Profit" stroke="#4fb42e" strokeWidth={2.5} strokeDasharray="5 4" />
                 </LineChart>
               </ResponsiveContainer>
             </ChartCard>
@@ -135,7 +135,7 @@ export default function Analytics() {
 function Metric({ label, value, sub, tone = "default" }) {
   const cls =
     tone === "green"
-      ? "text-emerald-600 dark:text-emerald-400"
+      ? "text-leaf-600 dark:text-leaf-400"
       : tone === "rose"
       ? "text-rose-500 dark:text-rose-400"
       : "text-slate-800 dark:text-white";
@@ -160,7 +160,7 @@ function ChartCard({ title, children }) {
 function SupplierList({ title, tone, list, fmt }) {
   return (
     <div>
-      <p className={`mb-2 text-xs font-semibold uppercase tracking-wide ${tone === "green" ? "text-emerald-600 dark:text-emerald-400" : "text-rose-500 dark:text-rose-400"}`}>{title}</p>
+      <p className={`mb-2 text-xs font-semibold uppercase tracking-wide ${tone === "green" ? "text-leaf-600 dark:text-leaf-400" : "text-rose-500 dark:text-rose-400"}`}>{title}</p>
       {list.length === 0 ? (
         <p className="text-xs text-slate-400">No data</p>
       ) : (

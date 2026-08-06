@@ -133,7 +133,7 @@ export default function Payments() {
                     <td className="td font-medium">{p.farmer_name}</td>
                     <td className="td"><span className={`badge ${modeColor(p.mode)}`}>{titleCase(p.mode)}</span></td>
                     <td className="td text-xs text-slate-500 dark:text-slate-400">{p.notes || "—"}</td>
-                    <td className="td text-right font-semibold text-emerald-600 dark:text-emerald-400">{fmtMoney(p.amount, currency)}</td>
+                    <td className="td text-right font-semibold text-leaf-600 dark:text-leaf-400">{fmtMoney(p.amount, currency)}</td>
                     <td className="td">
                       <div className="flex justify-end gap-1">
                         <button className="btn-secondary !px-2 !py-1 text-xs" onClick={() => setModal({ mode: "edit", payment: p })}>Edit</button>
@@ -146,7 +146,7 @@ export default function Payments() {
               <tfoot>
                 <tr className="border-t-2 border-slate-200 bg-slate-50 font-semibold dark:border-slate-600 dark:bg-slate-800/70">
                   <td className="td" colSpan={4}>Total paid</td>
-                  <td className="td text-right font-bold text-emerald-600 dark:text-emerald-400">{fmtMoney(total, currency)}</td>
+                  <td className="td text-right font-bold text-leaf-600 dark:text-leaf-400">{fmtMoney(total, currency)}</td>
                   <td className="td" />
                 </tr>
               </tfoot>
@@ -214,7 +214,7 @@ function PaymentModal({ payment, farmerId, farmers, saving, onClose, onSave }) {
       footer={
         <>
           {pending !== null && (
-            <div className={`mr-auto self-center rounded-lg px-3 py-1.5 text-sm font-semibold ${pending > 0 ? "bg-rose-50 text-rose-600 dark:bg-rose-900/40 dark:text-rose-300" : "bg-emerald-50 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300"}`}>
+            <div className={`mr-auto self-center rounded-lg px-3 py-1.5 text-sm font-semibold ${pending > 0 ? "bg-rose-50 text-rose-600 dark:bg-rose-900/40 dark:text-rose-300" : "bg-leaf-50 text-leaf-700 dark:bg-leaf-900/40 dark:text-leaf-300"}`}>
               {pending > 0 ? `Pending balance: ${fmtMoney(pending, currency)}` : "No pending balance"}
             </div>
           )}

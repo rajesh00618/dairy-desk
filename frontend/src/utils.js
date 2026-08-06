@@ -91,7 +91,7 @@ export function milkTypeColor(mt) {
 
 export function modeColor(mode) {
   const map = {
-    cash: "bg-emerald-100 text-emerald-700",
+    cash: "bg-leaf-100 text-leaf-700",
     upi: "bg-brand-100 text-brand-700",
     bank_transfer: "bg-violet-100 text-violet-700",
   };

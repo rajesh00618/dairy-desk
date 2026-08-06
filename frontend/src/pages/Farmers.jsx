@@ -157,7 +157,7 @@ export default function Farmers() {
                         }}
                         className={`badge cursor-pointer ${
                           f.is_active
-                            ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900 dark:text-emerald-300"
+                            ? "bg-leaf-100 text-leaf-700 dark:bg-leaf-900 dark:text-leaf-300"
                             : "bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-400"
                         }`}
                       >
