@@ -1,8 +1,8 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useState } from "react";
 import { useApp } from "../AppContext";
 import CowLogo from "./CowLogo";
-import Scene from "./Scene";
+import Aura from "./Scene";
 
 const nav = [
   { to: "/", label: "Dashboard", icon: "M3 12l9-9 9 9M5 10v10h5v-6h4v6h5V10" },
@@ -27,7 +27,7 @@ function NavItems({ onNavigate }) {
           className={({ isActive }) =>
             `flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200 ${
               isActive
-                ? "bg-gradient-to-r from-brand-500 to-brand-600 text-white shadow-md shadow-brand-200"
+                ? "bg-brand-600 text-white shadow-md shadow-brand-900/10"
                 : "text-slate-600 hover:bg-white/70 hover:text-brand-700 hover:shadow-sm dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             }`
           }
@@ -45,10 +45,11 @@ function NavItems({ onNavigate }) {
 export default function Layout() {
   const { dairyName } = useApp();
   const [open, setOpen] = useState(false);
+  const location = useLocation();
 
   return (
     <div className="relative min-h-screen">
-      <Scene />
+      <Aura />
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-white/70 bg-white/80 px-4 py-5 backdrop-blur-xl dark:border-slate-700/60 dark:bg-slate-900/80 lg:flex">
         <Brand name={dairyName} />
         <div className="mt-6 flex-1 overflow-y-auto">
@@ -95,7 +96,9 @@ export default function Layout() {
           </div>
         </header>
         <main className="mx-auto w-full max-w-6xl p-4 sm:p-6">
-          <Outlet />
+          <div key={location.pathname} className="page-enter">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>
@@ -105,10 +108,10 @@ export default function Layout() {
 function Brand({ name }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-400 to-leaf-400 shadow-md shadow-sky-200">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-b from-brand-600 to-brand-700 shadow-lg shadow-brand-900/20 ring-1 ring-white/20">
         <CowLogo className="h-9 w-9" />
       </div>
-      <span className="text-lg font-extrabold tracking-tight text-slate-800 dark:text-white">{name}</span>
+      <span className="text-lg font-bold tracking-tight text-slate-800 dark:text-white">{name}</span>
     </div>
   );
 }

@@ -97,7 +97,7 @@ export default function Analytics() {
                   <YAxis tick={{ fontSize: 10 }} />
                   <Tooltip formatter={(v) => fmt(v)} />
                   <Legend />
-                  <Bar dataKey="income" name="Income" fill="#4fb42e" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="income" name="Income" fill="#65ac52" radius={[4, 4, 0, 0]} />
                   <Bar dataKey="expenses" name="Expenses" fill="#f43f5e" radius={[4, 4, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
@@ -113,7 +113,7 @@ export default function Analytics() {
                   <Legend />
                   <Line type="monotone" dataKey="income" name="Income" stroke="#0ea5e9" strokeWidth={2} />
                   <Line type="monotone" dataKey="expenses" name="Expenses" stroke="#f43f5e" strokeWidth={2} />
-                  <Line type="monotone" dataKey="profit" name="Profit" stroke="#4fb42e" strokeWidth={2.5} strokeDasharray="5 4" />
+                  <Line type="monotone" dataKey="profit" name="Profit" stroke="#65ac52" strokeWidth={2.5} strokeDasharray="5 4" />
                 </LineChart>
               </ResponsiveContainer>
             </ChartCard>

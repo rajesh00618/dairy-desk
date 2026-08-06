@@ -7,9 +7,9 @@ const tones = {
 export default function StatCard({ label, value, sub, tone = "default", icon }) {
   const t = tones[tone] || tones.default;
   return (
-    <div className="card card-3d flex items-start gap-3">
+    <div className="card card-lift flex items-start gap-3">
       {icon && (
-        <div className={`flex h-10 w-10 shrink-0 animate-float-fast items-center justify-center rounded-xl ${t.icon}`}>
+        <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${t.icon}`}>
           <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
             <path strokeLinecap="round" strokeLinejoin="round" d={icon} />
           </svg>
