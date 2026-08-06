@@ -4,7 +4,7 @@ export default function CowLogo({ className = "h-9 w-9" }) {
       <defs>
         <linearGradient id="cowBody" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stopColor="#ffffff" />
-          <stop offset="100%" stopColor="#dbeafe" />
+          <stop offset="100%" stopColor="#e6edf5" />
         </linearGradient>
         <linearGradient id="hornGold" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0%" stopColor="#d9bd86" />
@@ -12,37 +12,25 @@ export default function CowLogo({ className = "h-9 w-9" }) {
         </linearGradient>
       </defs>
 
-      {/* ears */}
-      <path d="M17 25 C11 21 7 24 7 28 C7 32.5 11 35 16.5 31.5 Z" fill="url(#cowBody)" />
-      <path d="M16.5 26.5 C13 24 10.5 25.5 10.5 28 C10.5 30.5 13 31.5 16 30 Z" fill="#e9dfc8" />
-      <path d="M47 25 C53 21 57 24 57 28 C57 32.5 53 35 47.5 31.5 Z" fill="url(#cowBody)" />
-      <path d="M47.5 26.5 C51 24 53.5 25.5 53.5 28 C53.5 30.5 51 31.5 48 30 Z" fill="#e9dfc8" />
-
       {/* horns */}
-      <path d="M26.5 16 C25 10 25.5 6 29 4 C30 7.5 30.5 10.5 30 14.5 Z" fill="url(#hornGold)" />
-      <path d="M37.5 16 C39 10 38.5 6 35 4 C34 7.5 33.5 10.5 34 14.5 Z" fill="url(#hornGold)" />
+      <path d="M26.5 16 C24 9 26.5 4 30 2 C30.5 6 31 10 31 15.5 Z" fill="url(#hornGold)" />
+      <path d="M37.5 16 C40 9 37.5 4 34 2 C33.5 6 33 10 33 15.5 Z" fill="url(#hornGold)" />
+
+      {/* ears */}
+      <path d="M21.5 27 C12.5 24 8.5 27.5 8.5 32.5 C8.5 37.5 14.5 39.5 21.5 35 Z" fill="url(#cowBody)" />
+      <path d="M42.5 27 C51.5 24 55.5 27.5 55.5 32.5 C55.5 37.5 49.5 39.5 42.5 35 Z" fill="url(#cowBody)" />
 
       {/* head */}
-      <path d="M15 33 C15 19.5 19.5 15 32 15 C44.5 15 49 19.5 49 33 C49 41.5 43 48 32 48 C21 48 15 41.5 15 33 Z" fill="url(#cowBody)" />
-
-      {/* top patch */}
-      <path d="M23.5 16 C23.5 20.5 27 23.5 32 23.5 C37 23.5 40.5 20.5 40.5 16 C38.5 13.5 25.5 13.5 23.5 16 Z" fill="#e9dfc8" />
+      <path d="M22 40 C21 26 25 18.5 32 18.5 C39 18.5 43 26 42 40 C42 46.5 37.5 50.5 32 50.5 C26.5 50.5 22 46.5 22 40 Z" fill="url(#cowBody)" />
 
       {/* eyes */}
-      <circle cx="24" cy="27.5" r="2.1" fill="#0f172a" />
-      <circle cx="40" cy="27.5" r="2.1" fill="#0f172a" />
-      <circle cx="24.6" cy="26.9" r="0.7" fill="#ffffff" />
-      <circle cx="40.6" cy="26.9" r="0.7" fill="#ffffff" />
-
-      {/* cheeks */}
-      <circle cx="19" cy="33" r="2.2" fill="#fda4af" opacity="0.4" />
-      <circle cx="45" cy="33" r="2.2" fill="#fda4af" opacity="0.4" />
+      <path d="M21.5 29.5 C24 31.5 27 31.5 29.5 29.5" fill="none" stroke="#334155" strokeWidth="1.1" strokeLinecap="round" />
+      <path d="M34.5 29.5 C37 31.5 40 31.5 42.5 29.5" fill="none" stroke="#334155" strokeWidth="1.1" strokeLinecap="round" />
 
       {/* muzzle */}
-      <ellipse cx="32" cy="38.5" rx="9.5" ry="7" fill="#e9dfc8" />
-      <circle cx="29" cy="38" r="1.3" fill="#0b6bd6" opacity="0.6" />
-      <circle cx="35" cy="38" r="1.3" fill="#0b6bd6" opacity="0.6" />
-      <path d="M29.5 41 C30.5 42 33.5 42 34.5 41" fill="none" stroke="#0f172a" strokeWidth="1" strokeLinecap="round" />
+      <ellipse cx="32" cy="43.5" rx="8" ry="5.5" fill="#e9dfc8" />
+      <circle cx="29.3" cy="44" r="0.85" fill="#0b6bd6" opacity="0.5" />
+      <circle cx="34.7" cy="44" r="0.85" fill="#0b6bd6" opacity="0.5" />
     </svg>
   );
 }
