@@ -75,6 +75,9 @@ const SHAPES = [
   { x: "38%", y: "85%", size: 30, drift: "shape-drift-1", motion: "shape-spin-slow", delay: 2.4, el: <Cube /> },
   { x: "70%", y: "58%", size: 26, drift: "shape-drift-3", motion: "shape-bob", delay: 1.5, el: <Gem id="gemBeige" top="#fbf4e4" bottom="#bf965e" edge="#8b623e" /> },
   { x: "30%", y: "18%", size: 22, drift: "shape-drift-2", motion: "shape-spin", delay: 2, el: <Sphere id="sphClear" top="#ffffff" bottom="#4da3fb" edge="#0b6bd6" /> },
+  { x: "61%", y: "40%", size: 30, drift: "shape-drift-3", motion: "shape-bob", delay: 0.8, el: <Sphere id="sphBeige2" top="#fffaf0" bottom="#bf965e" edge="#8b623e" /> },
+  { x: "22%", y: "32%", size: 40, drift: "shape-drift-1", motion: "shape-spin-slow", delay: 1.4, el: <Ring id="ringBeige" from="#e9dfc8" to="#bf965e" width={5} /> },
+  { x: "64%", y: "86%", size: 34, drift: "shape-drift-2", motion: "shape-bob", delay: 0.5, el: <Gem id="gemCream" top="#fffdf6" bottom="#dcc9a4" edge="#8b623e" /> },
 ];
 
 export default function Aura() {
@@ -83,6 +86,7 @@ export default function Aura() {
       <div className="aura-orb aura-orb-1" />
       <div className="aura-orb aura-orb-2" />
       <div className="aura-orb aura-orb-3" />
+      <div className="aura-orb aura-orb-4" />
       <div className="aura-sheen" />
       {SHAPES.map((s, i) => (
         <div

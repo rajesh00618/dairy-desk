@@ -7,14 +7,17 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-gradient-to-br from-cream-50 via-white to-sky-50/70 text-slate-600 antialiased dark:from-slate-950 dark:via-slate-900 dark:to-slate-900;
+    @apply bg-gradient-to-br from-cream-100 via-cream-50 to-sky-50/60 text-slate-600 antialiased dark:from-slate-950 dark:via-slate-900 dark:to-slate-900;
     background-attachment: fixed;
   }
 }
 
 @layer components {
+  .glass {
+    @apply border border-white/60 bg-cream-50/60 shadow-[0_8px_32px_-16px_rgba(84,72,52,0.35)] backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/50;
+  }
   .input {
-    @apply w-full rounded-lg border border-cream-300 bg-white/95 px-3 py-2 text-sm text-slate-800 shadow-sm focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 dark:border-slate-600 dark:bg-slate-800/90 dark:text-slate-100 dark:focus:ring-brand-900;
+    @apply w-full rounded-lg border border-cream-200/90 bg-white/60 px-3 py-2 text-sm text-slate-800 shadow-inner shadow-cream-200/40 backdrop-blur-xl focus:border-brand-400 focus:outline-none focus:ring-2 focus:ring-brand-100 dark:border-slate-600 dark:bg-slate-800/70 dark:text-slate-100 dark:focus:ring-brand-900;
   }
   .label {
     @apply mb-1 block text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400;
@@ -23,23 +26,53 @@
     @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-2 text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-brand-600 text-white shadow-sm shadow-brand-600/20 hover:bg-brand-700 focus:ring-brand-300 dark:shadow-none;
+    @apply btn bg-gradient-to-b from-brand-500 to-brand-600 text-white shadow-md shadow-brand-600/25 hover:from-brand-600 hover:to-brand-700 focus:ring-brand-300 dark:shadow-none;
   }
   .btn-secondary {
-    @apply btn border border-cream-300 bg-white/90 text-slate-700 shadow-sm backdrop-blur hover:border-cream-400 hover:bg-cream-50 focus:ring-sky-300 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700;
+    @apply btn border border-cream-300/80 bg-white/60 text-slate-700 shadow-sm backdrop-blur-xl hover:border-cream-400 hover:bg-cream-100 focus:ring-sky-300 dark:border-slate-600 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:bg-slate-700;
   }
   .btn-danger {
-    @apply btn bg-rose-500 text-white shadow-sm hover:bg-rose-600 focus:ring-rose-300;
+    @apply btn bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-md shadow-rose-600/25 hover:from-rose-600 hover:to-rose-700 focus:ring-rose-300;
   }
   .btn-green {
-    @apply btn bg-leaf-500 text-white shadow-sm hover:bg-leaf-600 focus:ring-leaf-300;
+    @apply btn bg-gradient-to-b from-leaf-500 to-leaf-600 text-white shadow-md shadow-leaf-600/25 hover:from-leaf-600 hover:to-leaf-700 focus:ring-leaf-300;
   }
   .card {
-    @apply relative rounded-2xl border border-cream-200 bg-white/90 p-4 shadow-[0_1px_2px_rgba(12,18,28,0.04),0_20px_48px_-28px_rgba(12,18,28,0.22)] backdrop-blur transition-all duration-300 dark:border-slate-700/70 dark:bg-slate-800/90 dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_20px_48px_-28px_rgba(0,0,0,0.55)];
+    @apply relative rounded-2xl border border-white/70 bg-white/55 p-4 shadow-[0_8px_32px_-16px_rgba(84,72,52,0.35)] backdrop-blur-2xl transition-all duration-300 dark:border-slate-700/60 dark:bg-slate-800/55 dark:shadow-[0_8px_32px_-16px_rgba(0,0,0,0.7)];
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.25) 35%, rgba(255, 255, 255, 0.05) 70%, transparent);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .card-lift {
+    overflow: hidden;
+  }
+  .card-lift::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -70%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-18deg);
+    transition: left 0.8s ease;
+    pointer-events: none;
   }
   .card-lift:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 2px 6px rgba(12, 18, 28, 0.05), 0 28px 56px -24px rgba(12, 18, 28, 0.28);
+    transform: perspective(700px) translateY(-4px) rotateX(2deg) rotateY(-2deg) scale(1.004);
+    box-shadow: 0 16px 44px -16px rgba(84, 72, 52, 0.4), 0 3px 10px rgba(84, 72, 52, 0.08);
+  }
+  .card-lift:hover::after {
+    left: 130%;
   }
   .badge {
     @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-semibold;
@@ -71,7 +104,7 @@
   height: 580px;
   left: -180px;
   top: -200px;
-  background: radial-gradient(circle at 40% 40%, rgba(11, 107, 214, 0.12), transparent 70%);
+  background: radial-gradient(circle at 40% 40%, rgba(11, 107, 214, 0.13), transparent 70%);
   animation: aura-drift 26s ease-in-out infinite alternate;
 }
 .aura-orb-2 {
@@ -79,7 +112,7 @@
   height: 620px;
   right: -200px;
   top: 22%;
-  background: radial-gradient(circle at 55% 45%, rgba(203, 174, 124, 0.16), transparent 70%);
+  background: radial-gradient(circle at 55% 45%, rgba(203, 174, 124, 0.22), transparent 70%);
   animation: aura-drift 32s ease-in-out infinite alternate-reverse;
 }
 .aura-orb-3 {
@@ -87,20 +120,51 @@
   height: 540px;
   left: 30%;
   bottom: -240px;
-  background: radial-gradient(circle at 50% 50%, rgba(11, 107, 214, 0.09), transparent 70%);
+  background: radial-gradient(circle at 50% 50%, rgba(11, 107, 214, 0.1), transparent 70%);
   animation: aura-drift 38s ease-in-out infinite alternate;
+}
+.aura-orb-4 {
+  width: 460px;
+  height: 460px;
+  left: -120px;
+  bottom: -160px;
+  background: radial-gradient(circle at 50% 50%, rgba(191, 150, 94, 0.16), transparent 70%);
+  animation: aura-drift 34s ease-in-out infinite alternate-reverse;
 }
 .aura-sheen {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255, 255, 255, 0.65), transparent 70%);
+  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(255, 255, 255, 0.7), transparent 70%);
+}
+.dark .aura-orb-1 {
+  background: radial-gradient(circle at 40% 40%, rgba(29, 130, 245, 0.16), transparent 70%);
+}
+.dark .aura-orb-2 {
+  background: radial-gradient(circle at 55% 45%, rgba(168, 123, 75, 0.18), transparent 70%);
+}
+.dark .aura-orb-3 {
+  background: radial-gradient(circle at 50% 50%, rgba(29, 130, 245, 0.1), transparent 70%);
+}
+.dark .aura-orb-4 {
+  background: radial-gradient(circle at 50% 50%, rgba(168, 123, 75, 0.14), transparent 70%);
+}
+.dark .aura-sheen {
+  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(30, 41, 59, 0.5), transparent 70%);
+}
+@keyframes aura-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(36px, -28px, 0) scale(1.06);
+  }
 }
 
 /* ===== Floating 3D objects ===== */
 .shape {
   position: absolute;
   pointer-events: none;
-  opacity: 0.65;
+  opacity: 0.7;
   will-change: transform;
 }
 .shape > * {
@@ -166,26 +230,6 @@
   filter: blur(1px);
   box-shadow: 0 0 22px 4px rgba(29, 134, 238, 0.35);
 }
-.dark .aura-orb-1 {
-  background: radial-gradient(circle at 40% 40%, rgba(29, 130, 245, 0.16), transparent 70%);
-}
-.dark .aura-orb-2 {
-  background: radial-gradient(circle at 55% 45%, rgba(168, 123, 75, 0.14), transparent 70%);
-}
-.dark .aura-orb-3 {
-  background: radial-gradient(circle at 50% 50%, rgba(29, 130, 245, 0.1), transparent 70%);
-}
-.dark .aura-sheen {
-  background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(30, 41, 59, 0.5), transparent 70%);
-}
-@keyframes aura-drift {
-  from {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  to {
-    transform: translate3d(36px, -28px, 0) scale(1.06);
-  }
-}
 
 /* ===== Page transitions ===== */
 .page-enter {
@@ -211,5 +255,8 @@
   }
   .card-lift {
     transform: none !important;
+  }
+  .card-lift::after {
+    display: none;
   }
 }
