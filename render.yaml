@@ -1,0 +1,20 @@
+# Render Blueprint — DairyDesk
+# One web service: FastAPI backend serves the built React frontend from
+# the same origin (no CORS / proxy setup needed).
+#
+# ⚠️ Free plan uses ephemeral storage: the SQLite database is wiped every
+# time the service restarts or redeploys. For permanent data, upgrade and
+# add a persistent disk (mount it and point DATABASE_URL at it), or switch
+# to a managed Postgres database.
+services:
+  - type: web
+    name: dairydesk
+    runtime: python
+    rootDir: backend
+    plan: free
+    pythonVersion: 3.11.9
+    buildCommand: |
+      pip install -r requirements.txt
+      cd ../frontend && npm install && npm run build
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    autoDeploy: true

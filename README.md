@@ -49,6 +49,25 @@ cd frontend
 npm run build   # outputs to frontend/dist
 ```
 
+## Deploy on Render
+
+DairyDesk is pre-configured as a **single Render web service** — FastAPI serves both
+the API (`/api`) and the built React app from the same origin, so there's no CORS or
+proxy configuration needed.
+
+1. Push this repo to GitHub.
+2. In the [Render dashboard](https://dashboard.render.com), click **New → Blueprint**.
+3. Select the repo and choose `render.yaml` (auto-detected). Render builds the frontend,
+   installs backend deps, and starts uvicorn.
+4. Open the generated `https://dairydesk.onrender.com` URL.
+
+**Important — free-tier data is ephemeral:** Render's free plan wipes the SQLite
+database on every restart/redeploy, so deployed data does not persist. For permanent
+records, upgrade the service and add a persistent disk, then set
+`DATABASE_URL=sqlite:////var/data/dairydesk.db` (mount disk at `/var/data`), or use a
+managed Postgres database. For your real day-to-day business records, the local
+installation (this README above) remains the source of truth.
+
 ## Features
 
 - **Dashboard** — today's collections, pending payments, monthly profit, recent activity
