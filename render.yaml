@@ -1,6 +1,8 @@
 # Render Blueprint — DairyDesk
-# One web service: FastAPI backend serves the built React frontend from
-# the same origin (no CORS / proxy setup needed).
+# Deploys as Docker so Render's runtime auto-detection can't pick the
+# wrong stack (a plain Node/Python Web Service would be detected as Node
+# because of frontend/package.json). The image builds the React app and
+# runs FastAPI, which serves both the API and the frontend from one origin.
 #
 # ⚠️ Free plan uses ephemeral storage: the SQLite database is wiped every
 # time the service restarts or redeploys. For permanent data, upgrade and
@@ -9,12 +11,7 @@
 services:
   - type: web
     name: dairydesk
-    runtime: python
-    rootDir: backend
+    runtime: docker
     plan: free
-    pythonVersion: 3.11.9
-    buildCommand: |
-      pip install -r requirements.txt
-      cd ../frontend && npm install && npm run build
-    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    dockerfilePath: ./Dockerfile
     autoDeploy: true

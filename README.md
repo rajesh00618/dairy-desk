@@ -51,14 +51,18 @@ npm run build   # outputs to frontend/dist
 
 ## Deploy on Render
 
-DairyDesk is pre-configured as a **single Render web service** — FastAPI serves both
+DairyDesk is pre-configured as a **single Docker web service** — FastAPI serves both
 the API (`/api`) and the built React app from the same origin, so there's no CORS or
-proxy configuration needed.
+proxy configuration needed. The `Dockerfile` builds the React app and runs uvicorn in
+one image. Deploying via Docker is intentional: Render would otherwise auto-detect the
+repo as a **Node.js** service (because of `frontend/package.json`) and fail to start.
 
 1. Push this repo to GitHub.
 2. In the [Render dashboard](https://dashboard.render.com), click **New → Blueprint**.
-3. Select the repo and choose `render.yaml` (auto-detected). Render builds the frontend,
-   installs backend deps, and starts uvicorn.
+3. Select the repo and choose `render.yaml` (auto-detected). Render builds the Docker
+   image (frontend → backend) and starts uvicorn.
+   - Manual alternative: **New → Web Service** → repo → Runtime **Docker**. Render
+     detects `Dockerfile` automatically; there is no build/start command to fill in.
 4. Open the generated `https://dairydesk.onrender.com` URL.
 
 **Important — free-tier data is ephemeral:** Render's free plan wipes the SQLite
