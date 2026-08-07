@@ -517,6 +517,23 @@ def dashboard_summary(db: Session) -> schemas.DashboardSummary:
     recent.sort(key=lambda a: a.when, reverse=True)
     recent = recent[:10]
 
+    daily_days = 14
+    daily_start = today - timedelta(days=daily_days - 1)
+    by_day = {}
+    for r in _collection_totals(db, daily_start, today):
+        b = by_day.setdefault(r.date, {"liters": 0.0, "amount": 0.0})
+        b["liters"] += r.quantity
+        b["amount"] += r.total_amount
+    daily_collections = []
+    for i in range(daily_days):
+        d = daily_start + timedelta(days=i)
+        b = by_day.get(d, {"liters": 0.0, "amount": 0.0})
+        daily_collections.append(
+            schemas.DailyCollection(
+                date=d, liters=round(b["liters"], 2), amount=round(b["amount"], 2)
+            )
+        )
+
     return schemas.DashboardSummary(
         morning_liters=morning,
         evening_liters=evening,
@@ -525,5 +542,6 @@ def dashboard_summary(db: Session) -> schemas.DashboardSummary:
         monthly_liters=monthly_liters,
         monthly_expenses=monthly_expenses_value,
         estimated_profit=round(monthly_collection_value - monthly_expenses_value, 2),
+        daily_collections=daily_collections,
         recent_activities=recent,
     )

@@ -1,10 +1,19 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 import { api } from "../api";
 import StatCard from "../components/StatCard";
 import QuickActions from "../components/QuickActions";
 import { useApp } from "../AppContext";
-import { fmtMoney, fmtLiters, fmtDateTime, titleCase } from "../utils";
+import { fmtMoney, fmtLiters, fmtDate, fmtDateTime, titleCase } from "../utils";
 import { Spinner, EmptyState } from "../ui";
 
 export default function Dashboard() {
@@ -66,6 +75,37 @@ export default function Dashboard() {
         <StatCard label="Monthly Collection" value={fmtLiters(d.monthly_liters)} sub="Total milk supplied" icon="M4 7v10m4-10v10m4-10v10m4-10v10M2 7h20" />
         <StatCard label="Monthly Expenses" value={fmtMoney(d.monthly_expenses, currency)} sub="All business expenses" icon="M3 10h18M7 15h2m4 0h4M5 6h14a1 1 0 011 1v10a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1z" />
         <StatCard label="Estimated Profit" value={fmtMoney(d.estimated_profit, currency)} tone={d.estimated_profit >= 0 ? "green" : "rose"} sub="Collection value − expenses" icon="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+      </div>
+
+      <div className="mt-6">
+        <div className="mb-2 flex items-center justify-between">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-slate-400">Daily Collection — Last 14 Days</h2>
+          <Link to="/analytics" className="text-sm font-semibold text-brand-600 hover:text-brand-700">
+            Full analytics →
+          </Link>
+        </div>
+        <div className="card p-4">
+          <ResponsiveContainer width="100%" height={240}>
+            <AreaChart data={d.daily_collections}>
+              <defs>
+                <linearGradient id="dailyColl" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="5%" stopColor="#0b6bd6" stopOpacity={0.28} />
+                  <stop offset="95%" stopColor="#0b6bd6" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+              <CartesianGrid strokeDasharray="3 3" stroke="#e9dfc8" />
+              <XAxis dataKey="date" tick={{ fontSize: 10 }} tickFormatter={(d) => fmtDate(d)} />
+              <YAxis tick={{ fontSize: 10 }} />
+              <Tooltip
+                labelFormatter={(d) => fmtDate(d)}
+                formatter={(value, name) =>
+                  name === "amount" ? [fmtMoney(value, currency), "Collection value"] : [fmtLiters(value), "Milk collected"]
+                }
+              />
+              <Area type="monotone" dataKey="liters" name="liters" stroke="#0b6bd6" fill="url(#dailyColl)" strokeWidth={2} />
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
       </div>
 
       <div className="mt-6">

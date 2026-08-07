@@ -301,6 +301,12 @@ class ActivityItem(BaseModel):
     when: datetime_type
 
 
+class DailyCollection(BaseModel):
+    date: date_type
+    liters: float
+    amount: float
+
+
 class DashboardSummary(BaseModel):
     morning_liters: float
     evening_liters: float
@@ -309,4 +315,5 @@ class DashboardSummary(BaseModel):
     monthly_liters: float
     monthly_expenses: float
     estimated_profit: float
+    daily_collections: list[DailyCollection]
     recent_activities: list[ActivityItem]
