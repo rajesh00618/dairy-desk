@@ -203,7 +203,13 @@ function PaymentModal({ payment, farmerId, farmers, saving, onClose, onSave }) {
     }
     api
       .get(`/farmers/${form.farmer_id}/ledger`)
-      .then((l) => setPending(l.pending_balance))
+      .then((l) =>
+        setPending({
+          balance: l.balance,
+          pending: l.pending_balance,
+          advance: l.advance_remaining,
+        })
+      )
       .catch(() => setPending(null));
   }, [form.farmer_id]);
 
@@ -214,8 +220,20 @@ function PaymentModal({ payment, farmerId, farmers, saving, onClose, onSave }) {
       footer={
         <>
           {pending !== null && (
-            <div className={`mr-auto self-center rounded-lg px-3 py-1.5 text-sm font-semibold ${pending > 0 ? "bg-rose-50 text-rose-600 dark:bg-rose-900/40 dark:text-rose-300" : "bg-leaf-50 text-leaf-700 dark:bg-leaf-900/40 dark:text-leaf-300"}`}>
-              {pending > 0 ? `Pending balance: ${fmtMoney(pending, currency)}` : "No pending balance"}
+            <div
+              className={`mr-auto self-center rounded-lg px-3 py-1.5 text-sm font-semibold ${
+                pending.balance > 0.001
+                  ? "bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300"
+                  : pending.pending > 0.001
+                  ? "bg-rose-50 text-rose-600 dark:bg-rose-900/40 dark:text-rose-300"
+                  : "bg-leaf-50 text-leaf-700 dark:bg-leaf-900/40 dark:text-leaf-300"
+              }`}
+            >
+              {pending.balance > 0.001
+                ? `Advance remaining: ${fmtMoney(pending.advance, currency)}`
+                : pending.pending > 0.001
+                ? `Pending to pay: ${fmtMoney(pending.pending, currency)}`
+                : "Fully settled"}
             </div>
           )}
           <button className="btn-secondary" onClick={onClose}>Cancel</button>

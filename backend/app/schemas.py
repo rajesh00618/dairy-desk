@@ -30,6 +30,7 @@ class FarmerBase(BaseModel):
     address: str | None = None
     photo_url: str | None = None
     notes: str | None = None
+    advance: float = Field(default=0.0, ge=0)
 
 
 class FarmerCreate(FarmerBase):
@@ -43,6 +44,7 @@ class FarmerUpdate(BaseModel):
     address: str | None = None
     photo_url: str | None = None
     notes: str | None = None
+    advance: float | None = Field(default=None, ge=0)
     is_active: bool | None = None
 
 
@@ -56,6 +58,7 @@ class Farmer(BaseModel):
     address: str | None = None
     photo_url: str | None = None
     notes: str | None = None
+    advance: float
     date_added: datetime_type
     is_active: bool
 
@@ -274,15 +277,19 @@ class LedgerEntry(BaseModel):
     description: str
     amount: float
     detail: str | None = None
+    balance: float | None = None
 
 
 class FarmerLedger(BaseModel):
     farmer_id: int
     farmer_name: str
+    advance_amount: float
     total_supplied_liters: float
     total_earnings: float
     total_paid: float
+    balance: float
     pending_balance: float
+    advance_remaining: float
     history: list[LedgerEntry]
 
 

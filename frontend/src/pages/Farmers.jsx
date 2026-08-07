@@ -6,7 +6,7 @@ import { useToast } from "../components/Toast";
 import { fmtDate } from "../utils";
 import { Field, PageHeader, Spinner, EmptyState } from "../ui";
 
-const empty = { name: "", mobile: "", village: "", address: "", notes: "" };
+const empty = { name: "", mobile: "", village: "", address: "", notes: "", advance: "" };
 
 export default function Farmers() {
   const navigate = useNavigate();
@@ -15,7 +15,7 @@ export default function Farmers() {
 
   const [farmers, setFarmers] = useState([]);
   const [search, setSearch] = useState("");
-  const [activeOnly, setActiveOnly] = useState(false);
+  const [showInactive, setShowInactive] = useState(false);
   const [loading, setLoading] = useState(true);
   const [modal, setModal] = useState(null); // {mode:'add'|'edit', farmer?}
   const [deleting, setDeleting] = useState(null);
@@ -25,7 +25,7 @@ export default function Farmers() {
     try {
       const q = new URLSearchParams();
       if (search) q.set("search", search);
-      if (activeOnly) q.set("active", "true");
+      if (!showInactive) q.set("active", "true");
       const data = await api.get(`/farmers?${q.toString()}`);
       setFarmers(data);
     } catch (e) {
@@ -33,7 +33,7 @@ export default function Farmers() {
     } finally {
       setLoading(false);
     }
-  }, [search, activeOnly, toast]);
+  }, [search, showInactive, toast]);
 
   useEffect(() => {
     load();
@@ -69,7 +69,7 @@ export default function Farmers() {
   async function confirmDelete() {
     try {
       await api.delete(`/farmers/${deleting.id}`);
-      toast.success("Farmer deactivated");
+      toast.success("Farmer deleted");
       setDeleting(null);
       load();
     } catch (e) {
@@ -112,13 +112,13 @@ export default function Farmers() {
           <input
             type="checkbox"
             className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-300"
-            checked={activeOnly}
+            checked={showInactive}
             onChange={(e) => {
-              setActiveOnly(e.target.checked);
+              setShowInactive(e.target.checked);
               setLoading(true);
             }}
           />
-          Active only
+          Show deleted farmers
         </label>
       </div>
 
@@ -136,6 +136,7 @@ export default function Farmers() {
                   <th className="th">Name</th>
                   <th className="th">Mobile</th>
                   <th className="th">Village</th>
+                  <th className="th text-right">Advance</th>
                   <th className="th">Added</th>
                   <th className="th">Status</th>
                   <th className="th text-right">Actions</th>
@@ -148,6 +149,7 @@ export default function Farmers() {
                     <td className="td font-semibold">{f.name}</td>
                     <td className="td">{f.mobile}</td>
                     <td className="td">{f.village || "—"}</td>
+                    <td className="td text-right font-semibold text-slate-700 dark:text-slate-200">{f.advance ? `₹${Number(f.advance).toLocaleString("en-IN")}` : "—"}</td>
                     <td className="td text-xs">{fmtDate(f.date_added)}</td>
                     <td className="td">
                       <button
@@ -205,7 +207,7 @@ export default function Farmers() {
 
       {deleting && (
         <Modal
-          title="Deactivate farmer?"
+          title="Delete farmer?"
           onClose={() => setDeleting(null)}
           footer={
             <>
@@ -213,14 +215,14 @@ export default function Farmers() {
                 Cancel
               </button>
               <button className="btn-danger" onClick={confirmDelete}>
-                Deactivate
+                Delete
               </button>
             </>
           }
         >
           <p className="text-sm text-slate-600 dark:text-slate-300">
-            <b>{deleting.name}</b> will be marked inactive. Their collection and payment history is kept
-            for reports. You can reactivate them anytime from this list.
+            <b>{deleting.name}</b> will be removed from your list. Their collection and payment history is kept
+            for reports and ledgers. Tick "Show deleted farmers" to bring them back if you ever need to.
           </p>
         </Modal>
       )}
@@ -245,7 +247,7 @@ function FarmerModal({ farmer, saving, onClose, onSave }) {
           <button
             className="btn-primary"
             disabled={saving || !form.name.trim() || !form.mobile.trim()}
-            onClick={() => onSave({ name: form.name.trim(), mobile: form.mobile.trim(), village: form.village.trim(), address: form.address.trim(), notes: form.notes.trim() })}
+            onClick={() => onSave({ name: form.name.trim(), mobile: form.mobile.trim(), village: form.village.trim(), address: form.address.trim(), notes: form.notes.trim(), advance: Number(form.advance) || 0 })}
           >
             {saving ? "Saving…" : farmer ? "Save Changes" : "Add Farmer"}
           </button>
@@ -255,7 +257,7 @@ function FarmerModal({ farmer, saving, onClose, onSave }) {
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          if (form.name.trim() && form.mobile.trim()) onSave({ name: form.name.trim(), mobile: form.mobile.trim(), village: form.village.trim(), address: form.address.trim(), notes: form.notes.trim() });
+          if (form.name.trim() && form.mobile.trim()) onSave({ name: form.name.trim(), mobile: form.mobile.trim(), village: form.village.trim(), address: form.address.trim(), notes: form.notes.trim(), advance: Number(form.advance) || 0 });
         }}
         className="grid grid-cols-1 gap-4 sm:grid-cols-2"
       >
@@ -264,6 +266,9 @@ function FarmerModal({ farmer, saving, onClose, onSave }) {
         </Field>
         <Field label="Mobile Number *">
           <input className="input" value={form.mobile} onChange={set("mobile")} />
+        </Field>
+        <Field label="Advance Amount (₹)">
+          <input className="input" type="number" min="0" step="0.01" placeholder="e.g. 5000" value={form.advance} onChange={set("advance")} />
         </Field>
         <Field label="Village">
           <input className="input" value={form.village} onChange={set("village")} />

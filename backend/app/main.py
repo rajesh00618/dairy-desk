@@ -3,6 +3,7 @@ from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import text
 
 from . import models  # noqa: F401 — register models with Base
 from .database import Base, SessionLocal, engine
@@ -21,11 +22,19 @@ from .routers import (
 from .seed import seed_all
 
 
+def _migrate(db) -> None:
+    cols = {row[1] for row in db.execute(text("PRAGMA table_info(farmers)")).all()}
+    if cols and "advance" not in cols:
+        db.execute(text("ALTER TABLE farmers ADD COLUMN advance FLOAT DEFAULT 0.0"))
+        db.commit()
+
+
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
+        _migrate(db)
         seed_all(db)
     finally:
         db.close()

@@ -99,7 +99,7 @@ export default function Reports() {
             ...data.collections.map((r) => [fmtDate(r.date), titleCase(r.session), titleCase(r.milk_type), r.quantity, r.fat, r.snf, `${currency}${r.rate}`, `${currency}${r.total_amount}`]),
           ],
           title: `Farmer Report — ${farmerName}`,
-          footer: `Supplied ${fmtLiters(s.total_liters)} · Earned ${fmtMoney(s.total_earnings, currency)} · Paid ${fmtMoney(s.total_paid, currency)} · Pending ${fmtMoney(s.pending_balance, currency)}`,
+          footer: `Advance ${fmtMoney(s.advance_amount || 0, currency)} · Supplied ${fmtLiters(s.total_liters)} · Earned ${fmtMoney(s.total_earnings, currency)} · Paid later ${fmtMoney(s.total_paid, currency)} · To pay ${fmtMoney(s.pending_balance, currency)}`,
         };
       }
       default:
@@ -244,16 +244,21 @@ function FarmerReportTable({ data, currency }) {
     <div className="p-4">
       <div className="mb-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
         {[
+          { label: "Advance", value: fmt(s.advance_amount || 0) },
           { label: "Supplied", value: fmtLiters(s.total_liters) },
           { label: "Earned", value: fmt(s.total_earnings), cls: "text-leaf-600 dark:text-leaf-400" },
-          { label: "Paid", value: fmt(s.total_paid) },
-          { label: "Pending", value: fmt(s.pending_balance), cls: s.pending_balance > 0 ? "text-rose-500" : "text-leaf-600 dark:text-leaf-400" },
+          { label: "Paid Later", value: fmt(s.total_paid) },
         ].map((c) => (
           <div key={c.label} className="rounded-lg bg-slate-50 p-3 dark:bg-slate-700/40">
             <p className="text-xs font-medium uppercase tracking-wide text-slate-500 dark:text-slate-400">{c.label}</p>
             <p className={`mt-1 text-lg font-bold ${c.cls || "text-slate-800 dark:text-white"}`}>{c.value}</p>
           </div>
         ))}
+      </div>
+      <div className={`mb-4 rounded-lg px-3 py-2 text-sm font-semibold ${s.pending_balance > 0 ? "bg-rose-50 text-rose-600 dark:bg-rose-900/40 dark:text-rose-300" : "bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-300"}`}>
+        {s.pending_balance > 0
+          ? `Amount to pay: ${fmt(s.pending_balance)} (advance is fully used)`
+          : `Advance remaining: ${fmt(Math.max(0, (s.advance_amount || 0) + s.total_paid - s.total_earnings))} — no payment due yet`}
       </div>
       <table className="w-full text-left">
         <thead className="border-b border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800/70">

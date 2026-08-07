@@ -26,6 +26,7 @@ class Farmer(Base):
     address: Mapped[str | None] = mapped_column(String(255))
     photo_url: Mapped[str | None] = mapped_column(String(500))
     notes: Mapped[str | None] = mapped_column(Text)
+    advance: Mapped[float] = mapped_column(Float, default=0.0)
     date_added: Mapped[datetime] = mapped_column(DateTime, default=datetime.now)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
 

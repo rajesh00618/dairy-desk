@@ -361,41 +361,64 @@ def farmer_ledger(db: Session, farmer_id: int) -> schemas.FarmerLedger:
     total_liters = round(sum(c.quantity for c in collections), 2)
     total_earnings = round(sum(c.total_amount for c in collections), 2)
     total_paid = round(sum(p.amount for p in payments), 2)
-    pending = round(total_earnings - total_paid, 2)
+    advance = round(farmer.advance or 0.0, 2)
+    balance = round(advance + total_paid - total_earnings, 2)
+    pending_balance = round(max(0.0, -balance), 2)
+    advance_remaining = round(max(0.0, balance), 2)
 
-    history = []
+    entries = []
+    if advance > 0:
+        entries.append(
+            schemas.LedgerEntry(
+                type="advance",
+                id=-1,
+                date=farmer.date_added.date(),
+                description="Advance given",
+                amount=advance,
+                detail=f"Money given upfront — deducted from daily milk value",
+            )
+        )
     for c in collections:
-        history.append(
+        entries.append(
             schemas.LedgerEntry(
                 type="collection",
                 id=c.id,
                 date=c.date,
                 description=f"{c.session.title()} · {c.milk_type.title()} milk",
-                amount=c.total_amount,
+                amount=-c.total_amount,
                 detail=f"{c.quantity} L @ {c.rate}/L · Fat {c.fat}% · SNF {c.snf}%",
             )
         )
     for p in payments:
-        history.append(
+        entries.append(
             schemas.LedgerEntry(
                 type="payment",
                 id=p.id,
                 date=p.date,
                 description=f"Payment ({p.mode.replace('_', ' ').title()})",
-                amount=-p.amount,
+                amount=p.amount,
                 detail=p.notes or "",
             )
         )
-    history.sort(key=lambda e: (e.date, e.id), reverse=True)
+
+    running = 0.0
+    for e in sorted(entries, key=lambda e: (e.date, e.id)):
+        running += e.amount
+        e.balance = round(running, 2)
+
+    entries.sort(key=lambda e: (e.date, e.id), reverse=True)
 
     return schemas.FarmerLedger(
         farmer_id=farmer.id,
         farmer_name=farmer.name,
+        advance_amount=advance,
         total_supplied_liters=total_liters,
         total_earnings=total_earnings,
         total_paid=total_paid,
-        pending_balance=pending,
-        history=history,
+        balance=balance,
+        pending_balance=pending_balance,
+        advance_remaining=advance_remaining,
+        history=entries,
     )
 
 
@@ -436,7 +459,8 @@ def pending_payments_total(db: Session) -> float:
             .with_entities(models.Payment.amount)
             .all()
         )
-        pending = sum(e[0] for e in earnings) - sum(p[0] for p in paid)
+        advance = f.advance or 0.0
+        pending = sum(e[0] for e in earnings) - advance - sum(p[0] for p in paid)
         if pending > 0:
             total += pending
     return round(total, 2)

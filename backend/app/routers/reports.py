@@ -134,6 +134,9 @@ def report_farmer(
         .order_by(models.Payment.date.desc(), models.Payment.id.desc())
         .all()
     )
+    earnings = round(sum(c.total_amount for c in collections), 2)
+    paid = round(sum(p.amount for p in payments), 2)
+    advance = round(farmer.advance or 0.0, 2)
     return {
         "farmer": {
             "id": farmer.id,
@@ -143,11 +146,11 @@ def report_farmer(
         },
         "summary": {
             "total_liters": round(sum(c.quantity for c in collections), 2),
-            "total_earnings": round(sum(c.total_amount for c in collections), 2),
-            "total_paid": round(sum(p.amount for p in payments), 2),
-            "pending_balance": round(
-                sum(c.total_amount for c in collections) - sum(p.amount for p in payments), 2
-            ),
+            "total_earnings": earnings,
+            "advance_amount": advance,
+            "total_paid": paid,
+            "balance": round(advance + paid - earnings, 2),
+            "pending_balance": round(max(0.0, earnings - advance - paid), 2),
         },
         "collections": [
             {
